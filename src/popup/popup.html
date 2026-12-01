@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SlotRadar</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body class="sr-root">
+  <header class="top">
+    <span id="logo"></span>
+    <div class="brandbox"><div id="brand" class="name"></div></div>
+    <select id="lang" class="lang" data-i18n-title="lang.title" aria-label="Language"></select>
+  </header>
+
+  <nav class="tabs">
+    <button data-tab="watch" class="on" data-i18n="tab.watch"></button>
+    <button data-tab="setup"><span data-i18n="tab.setup"></span><span id="setupDot" class="dot" hidden></span></button>
+    <button data-tab="activity" data-i18n="tab.activity"></button>
+  </nav>
+
+  <main>
+    <section id="tab-watch">
+      <div id="banner" class="banner" hidden>
+        <div class="banner-title" data-i18n="banner.title"></div>
+        <div id="bannerText" class="banner-text"></div>
+        <div class="row">
+          <button id="openBooking" class="sr-btn sr-alarm" data-i18n="btn.openBooking"></button>
+          <button id="silence" class="sr-btn" data-i18n="btn.silence"></button>
+        </div>
+        <button id="resume" class="sr-btn wide" data-i18n="btn.resume"></button>
+      </div>
+
+      <div class="hero">
+        <div class="hero-top">
+          <span id="pill" class="sr-pill"></span>
+          <span id="countdown" class="hero-count"></span>
+        </div>
+        <div id="heroDetail" class="hero-detail"></div>
+      </div>
+
+      <button id="power" class="sr-btn sr-primary big"></button>
+      <a href="#" id="loginHint" class="hint warn" data-goto="setup" data-i18n="hint.addLogin" hidden></a>
+
+      <div class="section-head">
+        <h3 data-i18n="h.services"></h3>
+        <div class="head-actions">
+          <button id="checkNow" class="link" data-i18n="btn.checkNow"></button>
+          <button id="refresh" class="link" data-i18n="btn.refresh"></button>
+        </div>
+      </div>
+      <div id="services" class="list"></div>
+      <div id="listInfo" class="hint"></div>
+    </section>
+
+    <section id="tab-setup" hidden>
+      <div class="card">
+        <h3 data-i18n="login.title"></h3>
+        <p class="hint" data-i18n="login.hint"></p>
+        <label for="user" data-i18n="login.user"></label>
+        <input id="user" type="text" autocomplete="off" spellcheck="false">
+        <label for="pass" data-i18n="login.pass"></label>
+        <input id="pass" type="password" autocomplete="new-password">
+        <div class="row">
+          <button id="saveLogin" class="sr-btn sr-primary" data-i18n="btn.save"></button>
+          <button id="forgetLogin" class="sr-btn" data-i18n="btn.forget"></button>
+        </div>
+        <div id="loginInfo" class="hint"></div>
+      </div>
+
+      <div class="card">
+        <h3 data-i18n="phone.title"></h3>
+        <p class="hint" data-i18n="phone.hint"></p>
+        <label for="topic" data-i18n="phone.topic"></label>
+        <input id="topic" type="text" spellcheck="false">
+        <div class="row">
+          <button id="saveTopic" class="sr-btn sr-primary" data-i18n="btn.save"></button>
+          <button id="testTopic" class="sr-btn" data-i18n="btn.sendTest"></button>
+        </div>
+        <div id="topicInfo" class="hint"></div>
+      </div>
+
+      <div class="card">
+        <h3 data-i18n="alarm.title"></h3>
+        <button id="testSiren" class="sr-btn wide" data-i18n="btn.testSiren"></button>
+        <p class="hint" data-i18n="alarm.overnight"></p>
+      </div>
+    </section>
+
+    <section id="tab-activity" hidden>
+      <div class="row">
+        <button id="download" class="sr-btn" data-i18n="btn.download"></button>
+        <button id="clear" class="sr-btn" data-i18n="btn.clear"></button>
+      </div>
+      <div id="activity" class="activity"></div>
+    </section>
+  </main>
+
+<script src="../shared/i18n.js"></script>
+<script src="../shared/common.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>

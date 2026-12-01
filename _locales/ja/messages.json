@@ -1,0 +1,11 @@
+{
+  "appName": {
+    "message": "SlotRadar：Prenotami 空き枠トラッカー＆通知"
+  },
+  "appShortName": {
+    "message": "SlotRadar"
+  },
+  "appDescription": {
+    "message": "Prenotamiの空き枠トラッカー。イタリア領事館の予約を監視し、ログイン状態を保ち、空きが出たらお知らせします。"
+  }
+}

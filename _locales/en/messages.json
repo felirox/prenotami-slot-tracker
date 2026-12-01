@@ -1,0 +1,11 @@
+{
+  "appName": {
+    "message": "SlotRadar: Prenotami Slot Tracker & Alerts"
+  },
+  "appShortName": {
+    "message": "SlotRadar"
+  },
+  "appDescription": {
+    "message": "Prenotami slot tracker: watches Italian consulate appointments, keeps you logged in, and alerts you when a slot opens."
+  }
+}
