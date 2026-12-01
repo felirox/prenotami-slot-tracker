@@ -9,7 +9,11 @@ export const PORTAL_TAB_PATTERNS = [`${PORTAL}/*`, `https://${LOGIN_HOST}/*`];
 // never hit the portal in lockstep. Faster inside the windows (Rome time) when
 // new slots tend to be released.
 export const PACE = {
-  normal: [20, 40],
+  presets: {
+    relaxed: [60, 120],
+    normal: [20, 40],
+    quick: [10, 20]
+  },
   fast: [8, 16],
   fastWindows: [["23:50", "00:25"], ["08:30", "10:30"]],
   gapBetweenServices: [1.5, 3.5]

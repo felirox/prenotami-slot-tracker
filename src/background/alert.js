@@ -1,6 +1,6 @@
 // Getting your attention: siren, desktop notification, phone push.
 
-import { FOUND } from "./config.js";
+import { getPrefs } from "./store.js";
 import { toOffscreen, closeOffscreen } from "./offscreen.js";
 import { tr } from "./lang.js";
 
@@ -42,22 +42,22 @@ export async function push(title, message, priority = 4, tags = []) {
   }
 }
 
-export async function raiseAlarm(label, sub) {
+export async function raiseAlarm(label, sub, prefs) {
   const title = await tr("n.slotTitle", { label });
   const body = (sub ? sub + "\n" : "") + (await tr("n.slotBody"));
   notify("slot", title, body, [{ title: await tr("btn.silenceAlarm") }, { title: await tr("btn.openBooking") }]);
   push(title, body, 5, ["rotating_light"]);
   try {
-    await toOffscreen({ type: "siren-start", minutes: FOUND.sirenMin });
+    await toOffscreen({ type: "siren-start", minutes: prefs.alarmMin, sound: prefs.sound, volume: prefs.volume });
   } catch (e) {
     console.warn("[SlotRadar] siren failed:", e.message);
   }
 }
 
 export async function testSiren() {
+  const prefs = await getPrefs();
   notify("test", await tr("n.testTitle"), await tr("n.testBody"));
-  await toOffscreen({ type: "siren-start", minutes: 0.25 });
-  return { ok: true };
+  return toOffscreen({ type: "siren-start", minutes: 0.25, sound: prefs.sound, volume: prefs.volume });
 }
 
 export async function testPush() {

@@ -2,6 +2,8 @@
 // concurrent updates (a tick and a message from the popup) never overwrite
 // each other.
 
+import { FOUND } from "./config.js";
+
 export const get = (keys) => chrome.storage.local.get(keys);
 export const set = (items) => chrome.storage.local.set(items);
 
@@ -38,4 +40,20 @@ export function updateEngine(patch) {
   });
   queue = next.catch(() => {});
   return next;
+}
+
+// Settings from the popup's Setup tab, with defaults.
+const PREF_DEFAULTS = {
+  lang: "auto",
+  pace: "normal",        // relaxed | normal | quick
+  releaseBoost: true,    // check faster at the usual release times
+  sound: "siren",        // siren | beeps | chime | klaxon
+  volume: 0.8,
+  alarmMin: FOUND.sirenMin,
+  resumeMin: FOUND.pauseMin   // 0 = stay paused until Resume
+};
+
+export async function getPrefs() {
+  const { prefs } = await get("prefs");
+  return { ...PREF_DEFAULTS, ...(prefs || {}) };
 }

@@ -3,8 +3,8 @@
 // alarm when a booking form opens. It doesn't depend on any tab staying open
 // or awake.
 
-import { PORTAL, SERVICES_URL, PACE, CATALOG, FOUND, LOGIN, WATCHDOG_MIN } from "./config.js";
-import { get, set, getEngine, updateEngine } from "./store.js";
+import { PORTAL, SERVICES_URL, PACE, CATALOG, LOGIN, WATCHDOG_MIN } from "./config.js";
+import { get, set, getEngine, updateEngine, getPrefs } from "./store.js";
 import { log } from "./log.js";
 import { probe, fetchServicesPage } from "./portal.js";
 import { toOffscreen } from "./offscreen.js";
@@ -49,7 +49,11 @@ function inFastWindow() {
   });
 }
 
-const nextRoundMs = () => between(inFastWindow() ? PACE.fast : PACE.normal) * 1000;
+async function nextRoundMs() {
+  const prefs = await getPrefs();
+  const range = prefs.releaseBoost && inFastWindow() ? PACE.fast : (PACE.presets[prefs.pace] || PACE.presets.normal);
+  return between(range) * 1000;
+}
 
 export async function tick(force = false) {
   if (ticking) return;
@@ -194,7 +198,7 @@ async function stepWatch(e, opts = {}) {
     await log("log.online", {}, "ok");
   }
 
-  await schedule(nextRoundMs());
+  await schedule(await nextRoundMs());
 }
 
 // ── Logging in ──────────────────────────────────────────────────────────────
@@ -264,25 +268,31 @@ async function stepLogin(e) {
 
 async function onFound(s) {
   const now = Date.now();
+  const prefs = await getPrefs();
+  const resumeMin = Number(prefs.resumeMin) || 0;   // 0: stay paused until Resume
   await updateEngine({
     phase: "found",
-    found: { key: s.key, label: s.label, sub: s.sub, url: s.url, at: now, pausedUntil: now + FOUND.pauseMin * 60000, human: false }
+    found: {
+      key: s.key, label: s.label, sub: s.sub, url: s.url, at: now,
+      pausedUntil: resumeMin ? now + resumeMin * 60000 : null, human: false
+    }
   });
   await log("log.found", { label: s.label }, "open");
 
+  // Alarm first (every second counts), then the booking page.
+  await raiseAlarm(s.label, s.sub, prefs);
   const { tab, created } = await ensurePortalTab(s.url);
   if (!created) await chrome.tabs.update(tab.id, { url: s.url });
   await bringToFront(tab.id);
-  await raiseAlarm(s.label, s.sub);
-  await schedule(FOUND.pauseMin * 60000);
+  await schedule(resumeMin ? resumeMin * 60000 : 60 * 60000);
 }
 
 async function stepFound(e) {
   const f = e.found;
   if (!f) return backToWatching();
-  if (f.human) { await schedule(60 * 60000); return; }   // stays paused until you press Resume
+  if (f.human || !f.pausedUntil) { await schedule(60 * 60000); return; }   // paused until you press Resume
   if (Date.now() < f.pausedUntil) { await schedule(f.pausedUntil - Date.now()); return; }
-  await log("log.noReaction", { min: FOUND.pauseMin }, "warn");
+  await log("log.noReaction", { min: Math.round((f.pausedUntil - f.at) / 60000) }, "warn");
   await silence();
   return backToWatching();
 }

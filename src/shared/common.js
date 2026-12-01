@@ -44,7 +44,7 @@
       return {
         label: tr("phase.found"), tone: "open",
         detail: tr("phase.foundDetail", { label: e.found.label }) + " " +
-          (e.found.human ? tr("phase.foundHuman") : tr("phase.foundAuto", { time: clock(e.found.pausedUntil) }))
+          (e.found.human || !e.found.pausedUntil ? tr("phase.foundHuman") : tr("phase.foundAuto", { time: clock(e.found.pausedUntil) }))
       };
     }
     if (!e.on) return { label: tr("phase.off"), tone: "off", detail: picked ? tr("phase.offSaved", { n: picked }) : tr("phase.offNone") };

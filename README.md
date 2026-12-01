@@ -3,9 +3,9 @@
 <h1 align="center">SlotRadar: Prenotami Slot Tracker</h1>
 
 <p align="center"><b>Prenotami slot tracker and alerts for Italian consulate appointments.</b><br>
-A Chrome extension that watches the services you pick, keeps you logged in, and sounds the alarm the moment a slot opens.</p>
+A browser extension that watches the services you pick, keeps you logged in, and sounds the alarm the moment a slot opens.</p>
 
-<p align="center">English · Italiano · 日本語 · 中文</p>
+<p align="center"><a href="https://github.com/felirox/prenotami-slot-tracker/releases/latest"><b>⬇ Download the latest version</b></a> · Free · English · Italiano · 日本語 · 中文</p>
 
 ---
 
@@ -14,30 +14,48 @@ A Chrome extension that watches the services you pick, keeps you logged in, and 
 - **Watches several services at once.** Pick them once. They stay remembered even when the portal switches between Italian and English.
 - **Runs in the background.** Checks come from the extension itself, so no portal tab needs to stay open, visible or awake.
 - **Logs back in by itself.** The portal ends sessions after about 25 minutes. SlotRadar logs in again with the details you saved and carries on.
-- **Is hard to miss.** When a booking form opens you get a siren for 10 minutes and a notification that stays on screen. Chrome jumps to the booking page, and (optionally) your phone gets an urgent alert.
-- **Doesn't give up.** It recovers from logouts, portal error pages, lost connections and stalled timers. If nobody reacts to an alarm within 15 minutes, it goes back to watching.
+- **Is hard to miss.** When a booking form opens you hear an alarm and get a notification that stays on screen. The browser jumps to the booking page, and (optionally) your phone gets an urgent alert.
+- **Doesn't give up.** It recovers from logouts, portal error pages, lost connections and stalled timers. If nobody reacts to an alarm, it goes back to watching after a while (or stays paused, your choice).
+- **Is yours to tune.** Check pace, faster checks at release times, alarm sound, volume and length, and what happens after an alarm, all in Setup.
 - **Protects your account.** After 3 refused logins in a row it slows to one try every 10 minutes and tells you, so a wrong password can't get the account locked.
 - **Never books for you.** It stops at the booking form. Finishing the booking needs the one-time code the portal emails you.
 - **Speaks your language.** English, Italiano, 日本語 and 中文, switchable from the popup. "Auto" follows Chrome's language.
 
-## Install
+## Install (2 minutes)
 
-1. Download this repository (green **Code** button → **Download ZIP**) and unzip it.
-2. Open `chrome://extensions` and switch on **Developer mode** (top right).
-3. Click **Load unpacked** and pick the unzipped folder (the one with `manifest.json`).
-4. Pin SlotRadar from the puzzle-piece menu so its icon stays in the toolbar.
+Works in **Chrome, Edge, Brave, Opera, Vivaldi** and other Chromium browsers, on Windows, Mac and Linux. Firefox and Safari aren't supported.
 
-## Set up (2 minutes)
+1. **Download** `prenotami-slot-tracker-<version>.zip` from the [latest release](https://github.com/felirox/prenotami-slot-tracker/releases/latest).
+2. **Unzip it** into a folder you'll keep, for example `Documents\prenotami-slot-tracker`. Don't delete this folder later: the browser runs the extension from it.
+3. **Open your browser's extensions page** by typing this into the address bar:
 
-1. Click the SlotRadar icon → **Setup** → enter your Prenot@mi email and password → **Save**.
+   | Browser | Address |
+   |---|---|
+   | Chrome | `chrome://extensions` |
+   | Edge | `edge://extensions` |
+   | Brave | `brave://extensions` |
+   | Opera | `opera://extensions` |
+   | Vivaldi | `vivaldi://extensions` |
+
+4. **Turn on Developer mode**: a switch at the top right (in Edge, on the left).
+5. Click **Load unpacked** and select the folder from step 2 (the one that contains `manifest.json`).
+6. **Pin it**: click the puzzle-piece icon in the toolbar, then the pin next to SlotRadar.
+
+The browser may sometimes show a "Disable developer mode extensions" notice. Close it or press **Keep**; SlotRadar keeps working.
+
+### Updating
+
+Download the new zip and unzip it **over the same folder**, replacing the files. Then press the **↻ reload** button on SlotRadar's card in the extensions page. Your login, services and settings are kept.
+
+## Set up
+
+1. Click the SlotRadar icon. The first time, it opens on **Setup**: enter your Prenot@mi email and password and press **Save**.
 2. *(Optional, recommended)* **Phone alerts**: install the free [ntfy](https://ntfy.sh) app, subscribe to the topic shown in Setup, then press **Send test**.
-3. Press **Play test siren** and turn the volume up until it would wake you.
-4. Go to **Watch** → **Start watching**. SlotRadar logs in and reads your consulate's list of services.
-5. Tick the services you want. Ticks save straight away.
+3. Press **Test sound** and turn the volume up until it would wake you.
+4. Go to **Watch** and press **Start watching**. The portal's services page opens and SlotRadar reads your consulate's list.
+5. Tick the services you want, in the popup or in the SlotRadar panel on the page. Ticks save straight away.
 
-You can also pick services from the SlotRadar panel on the portal's own services page.
-
-**Leaving it overnight:** set your PC to never sleep while plugged in (the screen may turn off). Keep Chrome open, the volume up and Do Not Disturb off.
+**Leaving it overnight:** set your PC to never sleep while plugged in (the screen may turn off). Keep the browser open, the volume up and Do Not Disturb off.
 
 ## How it works
 
@@ -52,7 +70,7 @@ You can also pick services from the SlotRadar panel on the portal's own services
 | `src/content/panel.js` | The status panel on the portal's pages |
 | `src/popup/` | The toolbar popup |
 
-Rounds are 20–40 s apart. The gap is random so users never hit the portal in lockstep. Around the usual release times (23:50–00:25 and 08:30–10:30, Rome time) it drops to 8–16 s. All timings are in `src/background/config.js`.
+By default rounds are 20–40 s apart (10–20 s or 60–120 s if you change it in Setup). The gap is random so users never hit the portal in lockstep. Around the usual release times (23:50–00:25 and 08:30–10:30, Rome time) it can drop to 8–16 s. All timings are in `src/background/config.js`.
 
 ## Privacy and permissions
 

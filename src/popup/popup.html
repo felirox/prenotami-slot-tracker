@@ -68,6 +68,20 @@
       </div>
 
       <div class="card">
+        <h3 data-i18n="mon.title"></h3>
+        <label for="pace" data-i18n="mon.pace"></label>
+        <select id="pace" data-pref="pace">
+          <option value="relaxed" data-i18n="pace.relaxed"></option>
+          <option value="normal" data-i18n="pace.normal"></option>
+          <option value="quick" data-i18n="pace.quick"></option>
+        </select>
+        <label class="check"><input id="releaseBoost" type="checkbox" data-pref="releaseBoost"><span>
+          <span data-i18n="mon.boost"></span><small class="hint" data-i18n="mon.boostHint"></small></span></label>
+        <label for="resumeMin" data-i18n="mon.resume"></label>
+        <select id="resumeMin" data-pref="resumeMin" data-number></select>
+      </div>
+
+      <div class="card">
         <h3 data-i18n="phone.title"></h3>
         <p class="hint" data-i18n="phone.hint"></p>
         <label for="topic" data-i18n="phone.topic"></label>
@@ -81,6 +95,17 @@
 
       <div class="card">
         <h3 data-i18n="alarm.title"></h3>
+        <label for="sound" data-i18n="alarm.sound"></label>
+        <select id="sound" data-pref="sound">
+          <option value="siren" data-i18n="sound.siren"></option>
+          <option value="beeps" data-i18n="sound.beeps"></option>
+          <option value="chime" data-i18n="sound.chime"></option>
+          <option value="klaxon" data-i18n="sound.klaxon"></option>
+        </select>
+        <label for="volume"><span data-i18n="alarm.volume"></span> <output id="volumeOut"></output></label>
+        <input id="volume" type="range" min="10" max="100" step="5" data-pref="volume" data-percent>
+        <label for="alarmMin" data-i18n="alarm.length"></label>
+        <select id="alarmMin" data-pref="alarmMin" data-number></select>
         <button id="testSiren" class="sr-btn wide" data-i18n="btn.testSiren"></button>
         <p class="hint" data-i18n="alarm.overnight"></p>
       </div>

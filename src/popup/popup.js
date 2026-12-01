@@ -23,7 +23,43 @@ function applyLanguage() {
   SR.setLang(state.prefs && state.prefs.lang);
   SR.translatePage(document);
   fillLanguages();
+  fillTimeOptions();
+  drawPrefs();
 }
+
+// ── Settings (saved as soon as they change) ─────────────────────────────────
+
+const PREF_DEFAULTS = { pace: "normal", releaseBoost: true, sound: "siren", volume: 0.8, alarmMin: 10, resumeMin: 15 };
+const prefs = () => ({ ...PREF_DEFAULTS, ...(state.prefs || {}) });
+
+function fillTimeOptions() {
+  $("alarmMin").innerHTML = [1, 2, 5, 10, 20, 30]
+    .map((n) => `<option value="${n}">${SR.esc(SR.tr("time.min", { n }))}</option>`).join("");
+  $("resumeMin").innerHTML = [5, 10, 15, 30, 60]
+    .map((n) => `<option value="${n}">${SR.esc(SR.tr("resume.after", { n }))}</option>`).join("") +
+    `<option value="0">${SR.esc(SR.tr("resume.never"))}</option>`;
+}
+
+function drawPrefs() {
+  const p = prefs();
+  $("pace").value = p.pace;
+  $("releaseBoost").checked = !!p.releaseBoost;
+  $("resumeMin").value = String(p.resumeMin);
+  $("sound").value = p.sound;
+  $("volume").value = Math.round(p.volume * 100);
+  $("volumeOut").textContent = `${Math.round(p.volume * 100)}%`;
+  $("alarmMin").value = String(p.alarmMin);
+}
+
+document.querySelectorAll("[data-pref]").forEach((el) => {
+  if (el.type === "range") el.addEventListener("input", () => { $("volumeOut").textContent = `${el.value}%`; });
+  el.addEventListener("change", () => {
+    let value = el.type === "checkbox" ? el.checked : el.value;
+    if ("number" in el.dataset) value = Number(value);
+    if ("percent" in el.dataset) value = Number(value) / 100;
+    chrome.storage.local.set({ prefs: { ...(state.prefs || {}), [el.dataset.pref]: value } });
+  });
+});
 
 $("lang").onchange = () => chrome.storage.local.set({ prefs: { ...(state.prefs || {}), lang: $("lang").value } });
 
@@ -38,10 +74,17 @@ document.querySelectorAll("[data-goto]").forEach((a) => (a.onclick = (e) => { e.
 
 // ── Rendering ───────────────────────────────────────────────────────────────
 
+const hasLogin = () => !!(state.credentials && state.credentials.username && state.credentials.password);
+
 async function load() {
   state = await chrome.storage.local.get(["engine", "selection", "catalog", "activity", "credentials", "phone", "prefs"]);
   applyLanguage();
   render();
+  // First run: the login comes first, everything else after.
+  if (!hasLogin()) {
+    showTab("setup");
+    $("user").focus();
+  }
 }
 
 function render() {
@@ -138,9 +181,16 @@ $("saveLogin").onclick = async () => {
     $("loginInfo").innerHTML = `<span class="bad">${SR.esc(SR.tr("login.missing"))}</span>`;
     return;
   }
+  const firstTime = !hasLogin();
   await chrome.storage.local.set({ credentials: { username, password } });
   $("pass").value = "";
+  if (firstTime) showTab("watch");
 };
+
+// Enter in the login fields saves, like any login form.
+for (const id of ["user", "pass"]) {
+  $(id).addEventListener("keydown", (e) => { if (e.key === "Enter") $("saveLogin").click(); });
+}
 
 $("forgetLogin").onclick = async () => {
   await chrome.storage.local.remove("credentials");
