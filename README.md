@@ -3,7 +3,7 @@
 <h1 align="center">SlotRadar: Prenotami Slot Tracker</h1>
 
 <p align="center"><b>Prenotami slot tracker and alerts for Italian consulate appointments.</b><br>
-A browser extension that watches the services you pick, keeps you logged in, and sounds the alarm the moment a slot opens.</p>
+Choose the consular services you want to check and get an alert when a booking form opens.</p>
 
 <p align="center"><a href="https://github.com/felirox/prenotami-slot-tracker/releases/latest"><b>⬇ Download the latest version</b></a> · Free · English · Italiano · 日本語 · 中文</p>
 
@@ -11,17 +11,30 @@ A browser extension that watches the services you pick, keeps you logged in, and
 
 ## What it does
 
-- **Watches several services at once.** Pick them once. They stay remembered even when the portal switches between Italian and English.
-- **Runs in the background.** Checks come from the extension itself, so no portal tab needs to stay open, visible or awake.
-- **Logs back in by itself.** The portal ends sessions after about 25 minutes. SlotRadar logs in again with the details you saved and carries on.
-- **Is hard to miss.** When a booking form opens you hear an alarm and get a notification that stays on screen. The browser jumps to the booking page, and (optionally) your phone gets an urgent alert.
-- **Doesn't give up.** It recovers from logouts, portal error pages, lost connections and stalled timers. If nobody reacts to an alarm, it goes back to watching after a while (or stays paused, your choice).
-- **Is yours to tune.** Check pace, faster checks at release times, alarm sound, volume and length, and what happens after an alarm, all in Setup.
-- **Protects your account.** After 3 refused logins in a row it slows to one try every 10 minutes and tells you, so a wrong password can't get the account locked.
-- **Never books for you.** It stops at the booking form. Finishing the booking needs the one-time code the portal emails you.
-- **Speaks your language.** English, Italiano, 日本語 and 中文, switchable from the popup. "Auto" follows Chrome's language.
+SlotRadar checks the services you select and alerts you when a booking form opens. You complete the booking on Prenot@mi, including any email verification code.
 
-## Install (2 minutes)
+- Checks several services in the background. Keep the browser running and your computer awake; the portal tab can be closed.
+- Saves your service choices across Italian and English portal pages.
+- Signs in again using your saved login when the session expires.
+- Plays an alarm, shows a browser notification and opens the booking page. Phone alerts through ntfy are optional.
+- Retries after connection errors or interrupted checks. After three rejected logins, it waits ten minutes between attempts to reduce repeated login attempts.
+- Lets you change the check interval, alarm sound, volume, duration and whether monitoring resumes after an alert.
+- Includes English, Italian, Japanese and Chinese. Choose a language in the popup, or use **Auto** to follow your browser's language.
+
+### Watch and alerts
+
+<p>
+<img src="docs/images/watch.png" width="380" alt="Watch tab with two example services selected and their latest check results.">
+<img src="docs/images/alert.png" width="380" alt="Booking form alert with Open booking page, Silence and Resume watching buttons.">
+</p>
+
+These screenshots use the extension's interface with example services and data. They do not show real appointment availability.
+
+## Install
+
+![Installation: download the ZIP, extract it, open the extensions page, enable Developer mode and load the extracted folder.](docs/images/install.png)
+
+*Illustrated steps for Chrome. Browser labels and layout may differ.*
 
 Works in **Chrome, Edge, Brave, Opera, Vivaldi** and other Chromium browsers, on Windows, Mac and Linux. Firefox and Safari aren't supported.
 
@@ -49,19 +62,35 @@ Download the new zip and unzip it **over the same folder**, replacing the files.
 
 ## Set up
 
+<img src="docs/images/setup.png" width="380" alt="Setup tab showing portal login, check interval, optional phone alerts and alarm settings.">
+
+*Example settings. The login fields are empty.*
+
 1. Click the SlotRadar icon. The first time, it opens on **Setup**: enter your Prenot@mi email and password and press **Save**.
-2. *(Optional, recommended)* **Phone alerts**: install the free [ntfy](https://ntfy.sh) app, subscribe to the topic shown in Setup, then press **Send test**.
-3. Press **Test sound** and turn the volume up until it would wake you.
+2. *(Optional)* **Phone alerts**: install the [ntfy](https://ntfy.sh) app, subscribe to the topic shown in Setup, then press **Send test**.
+3. Press **Test sound** and set a volume you can hear.
 4. Go to **Watch** and press **Start watching**. The portal's services page opens and SlotRadar reads your consulate's list.
-5. Tick the services you want, in the popup or in the SlotRadar panel on the page. Ticks save straight away.
+5. Tick the services you want, in the popup or in the SlotRadar panel on the page. Your selection is saved when you tick or untick a service.
 
 **Leaving it overnight:** set your PC to never sleep while plugged in (the screen may turn off). Keep the browser open, the volume up and Do Not Disturb off.
+
+## When an alert appears
+
+Click **Open booking page** and check the form on Prenot@mi. **Silence** stops the sound. You still need to complete the booking; an alert is not a reservation.
+
+The Watch tab shows whether monitoring will resume at a set time or wait for **Resume watching**. You can change this in Setup.
+
+## Activity
+
+<img src="docs/images/activity.png" width="380" alt="Activity tab with example check results and Download log and Clear buttons.">
+
+Activity lists recent checks and login attempts. Use **Download log** to save it when investigating a problem. This screenshot shows example entries.
 
 ## How it works
 
 | Piece | Job |
 |---|---|
-| `src/background/engine.js` | The loop. `chrome.alarms` wakes it to check each picked service, handle logins and alarms, and recover from stalls |
+| `src/background/engine.js` | Uses `chrome.alarms` to check each selected service, handle logins and alarms, and recover from stalls |
 | `src/background/portal.js` | Checks a booking page over HTTP. Sold out means the server redirects back to the list; open means the booking form is there |
 | `src/background/login.js` | Logs in by filling the form from a script in the page. If the page ignores script-filled fields, it types with real keystrokes (`chrome.debugger`) instead, and remembers which works |
 | `src/background/services.js` | Remembers your picks by booking number, by every wording seen (both languages), and by table position |
@@ -70,11 +99,11 @@ Download the new zip and unzip it **over the same folder**, replacing the files.
 | `src/content/panel.js` | The status panel on the portal's pages |
 | `src/popup/` | The toolbar popup |
 
-By default rounds are 20–40 s apart (10–20 s or 60–120 s if you change it in Setup). The gap is random so users never hit the portal in lockstep. Around the usual release times (23:50–00:25 and 08:30–10:30, Rome time) it can drop to 8–16 s. All timings are in `src/background/config.js`.
+By default rounds are 20–40 s apart (10–20 s or 60–120 s if you change it in Setup). The gap is random to spread out requests. Around the usual release times (23:50–00:25 and 08:30–10:30, Rome time) it can drop to 8–16 s. All timings are in `src/background/config.js`.
 
 ## Privacy and permissions
 
-SlotRadar has no server and collects nothing. Full details: [PRIVACY.md](PRIVACY.md).
+SlotRadar has no backend of its own or analytics. Optional phone alerts use ntfy.sh. Full details: [PRIVACY.md](PRIVACY.md).
 
 - Your login is stored in Chrome's local extension storage on your computer (not encrypted). It is only ever typed into the portal's login page, and never appears in the activity log.
 - It talks only to `prenotami.esteri.it` and `iam.esteri.it`. If you turn on phone alerts it also talks to `ntfy.sh`, and only the alert text is sent.
@@ -92,4 +121,4 @@ SlotRadar has no server and collects nothing. Full details: [PRIVACY.md](PRIVACY
 
 ## Disclaimer
 
-SlotRadar is an independent, unofficial project. It is not affiliated with or endorsed by the Italian Ministry of Foreign Affairs (MAECI) or the Prenot@mi portal. Use it for your own appointments, at the gentle default pace, and in line with the portal's terms of use. There is no guarantee that it will catch every slot.
+SlotRadar is an independent, unofficial project. It is not affiliated with or endorsed by the Italian Ministry of Foreign Affairs (MAECI) or the Prenot@mi portal. Use it for your own appointments, at the default check interval, and in line with the portal's terms of use. There is no guarantee that it will catch every slot.
