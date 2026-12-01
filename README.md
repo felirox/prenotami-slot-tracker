@@ -1,90 +1,82 @@
-<p align="center"><img src="icons/icon128.png" width="96" alt="SlotRadar"></p>
+<p align="center"><img src="icons/icon128.png" width="64" alt="SlotRadar icon"></p>
 
-<h1 align="center">SlotRadar: Prenotami Slot Tracker</h1>
+<h1 align="center">SlotRadar</h1>
+<p align="center">Appointment alerts for Prenot@mi.<br>Choose your services. Get notified when a booking form opens.</p>
+<p align="center"><a href="https://github.com/felirox/prenotami-slot-tracker/releases/latest"><b>Download the latest version</b></a><br>English · Italiano · 日本語 · 中文</p>
 
-<p align="center"><b>Prenotami slot tracker and alerts for Italian consulate appointments.</b><br>
-Choose the consular services you want to check and get an alert when a booking form opens.</p>
+SlotRadar checks selected consular services in the background and signs in again when your session expires. It alerts you by sound and browser notification, with optional phone alerts. **You complete the booking yourself.**
 
-<p align="center"><a href="https://github.com/felirox/prenotami-slot-tracker/releases/latest"><b>⬇ Download the latest version</b></a> · Free · English · Italiano · 日本語 · 中文</p>
-
----
-
-## What it does
-
-SlotRadar checks the services you select and alerts you when a booking form opens. You complete the booking on Prenot@mi, including any email verification code.
-
-- Checks several services in the background. Keep the browser running and your computer awake; the portal tab can be closed.
-- Saves your service choices across Italian and English portal pages.
-- Signs in again using your saved login when the session expires.
-- Plays an alarm, shows a browser notification and opens the booking page. Phone alerts through ntfy are optional.
-- Retries after connection errors or interrupted checks. After three rejected logins, it waits ten minutes between attempts to reduce repeated login attempts.
-- Lets you change the check interval, alarm sound, volume, duration and whether monitoring resumes after an alert.
-- Includes English, Italian, Japanese and Chinese. Choose a language in the popup, or use **Auto** to follow your browser's language.
-
-### Watch and alerts
-
-<p>
-<img src="docs/images/watch.png" width="380" alt="Watch tab with two example services selected and their latest check results.">
-<img src="docs/images/alert.png" width="380" alt="Booking form alert with Open booking page, Silence and Resume watching buttons.">
-</p>
-
-These screenshots use the extension's interface with example services and data. They do not show real appointment availability.
+[Install](#install) · [Set up](#1-save-your-login) · [Watch services](#2-choose-services-and-start-watching) · [Respond to an alert](#3-when-an-alert-appears) · [Privacy](PRIVACY.md)
 
 ## Install
 
-![Installation: download the ZIP, extract it, open the extensions page, enable Developer mode and load the extracted folder.](docs/images/install.png)
+For Chrome and other Chromium browsers, including Edge, Brave, Opera and Vivaldi. Firefox and Safari are not supported.
 
-*Illustrated steps for Chrome. Browser labels and layout may differ.*
+| Step | What to do |
+|:---|:---|
+| **1. Download** | Get `prenotami-slot-tracker-<version>.zip` from the [latest release](https://github.com/felirox/prenotami-slot-tracker/releases/latest). |
+| **2. Extract** | Unzip it into a folder you will keep. The browser loads the extension from that folder. |
+| **3. Open extensions** | In Chrome, enter `chrome://extensions` in the address bar. In Edge, use `edge://extensions`. |
+| **4. Load** | Enable **Developer mode**, click **Load unpacked**, and select the extracted folder containing `manifest.json`. |
+| **5. Pin** | Open the toolbar's Extensions menu and pin SlotRadar. Click its icon to begin. |
 
-Works in **Chrome, Edge, Brave, Opera, Vivaldi** and other Chromium browsers, on Windows, Mac and Linux. Firefox and Safari aren't supported.
+<details>
+<summary>Other browsers and updating</summary>
 
-1. **Download** `prenotami-slot-tracker-<version>.zip` from the [latest release](https://github.com/felirox/prenotami-slot-tracker/releases/latest).
-2. **Unzip it** into a folder you'll keep, for example `Documents\prenotami-slot-tracker`. Don't delete this folder later: the browser runs the extension from it.
-3. **Open your browser's extensions page** by typing this into the address bar:
+Brave: `brave://extensions` · Opera: `opera://extensions` · Vivaldi: `vivaldi://extensions`.
 
-   | Browser | Address |
-   |---|---|
-   | Chrome | `chrome://extensions` |
-   | Edge | `edge://extensions` |
-   | Brave | `brave://extensions` |
-   | Opera | `opera://extensions` |
-   | Vivaldi | `vivaldi://extensions` |
+To update, extract the new ZIP over the same folder, replace the files, then click **Reload** on SlotRadar's extension card. Your saved login, services and settings are kept.
 
-4. **Turn on Developer mode**: a switch at the top right (in Edge, on the left).
-5. Click **Load unpacked** and select the folder from step 2 (the one that contains `manifest.json`).
-6. **Pin it**: click the puzzle-piece icon in the toolbar, then the pin next to SlotRadar.
+</details>
 
-The browser may sometimes show a "Disable developer mode extensions" notice. Close it or press **Keep**; SlotRadar keeps working.
+## 1. Save your login
 
-### Updating
+Open SlotRadar → **Setup**. Enter your Prenot@mi email and password, then click **Save**. The login is stored on your computer without encryption; **Forget** removes it.
 
-Download the new zip and unzip it **over the same folder**, replacing the files. Then press the **↻ reload** button on SlotRadar's card in the extensions page. Your login, services and settings are kept.
+![Setup: enter your portal email and password, then click Save.](docs/images/setup.png)
 
-## Set up
+## 2. Choose services and start watching
 
-<img src="docs/images/setup.png" width="380" alt="Setup tab showing portal login, check interval, optional phone alerts and alarm settings.">
+Go to **Watch** → **Start watching**. SlotRadar opens the portal and loads your consulate's services. Tick the services you need; each change saves automatically.
 
-*Example settings. The login fields are empty.*
+![Watch: select services, read the countdown and results, and use the main button to start or stop monitoring.](docs/images/watch.png)
 
-1. Click the SlotRadar icon. The first time, it opens on **Setup**: enter your Prenot@mi email and password and press **Save**.
-2. *(Optional)* **Phone alerts**: install the [ntfy](https://ntfy.sh) app, subscribe to the topic shown in Setup, then press **Send test**.
-3. Press **Test sound** and set a volume you can hear.
-4. Go to **Watch** and press **Start watching**. The portal's services page opens and SlotRadar reads your consulate's list.
-5. Tick the services you want, in the popup or in the SlotRadar panel on the page. Your selection is saved when you tick or untick a service.
+Before leaving it running, use **Setup → Test sound** and choose a volume you can hear. Keep the browser running and the computer awake. The portal tab can be closed.
 
-**Leaving it overnight:** set your PC to never sleep while plugged in (the screen may turn off). Keep the browser open, the volume up and Do Not Disturb off.
+## 3. When an alert appears
 
-## When an alert appears
+Click **Open booking page** to check the form. **Silence** stops the sound. Complete the form and any email verification on Prenot@mi. An alert does not reserve an appointment.
 
-Click **Open booking page** and check the form on Prenot@mi. **Silence** stops the sound. You still need to complete the booking; an alert is not a reservation.
+![Alert controls: Open booking page, Silence, and Resume watching.](docs/images/alert.png)
 
-The Watch tab shows whether monitoring will resume at a set time or wait for **Resume watching**. You can change this in Setup.
+Monitoring either resumes after the delay set in Setup or stays paused until you click **Resume watching**. The Watch tab shows which applies.
 
-## Activity
+<details>
+<summary><b>Optional: phone alerts</b></summary>
 
-<img src="docs/images/activity.png" width="380" alt="Activity tab with example check results and Download log and Clear buttons.">
+Install the [ntfy app](https://ntfy.sh), subscribe to your topic, and save the same topic in **Setup → Phone alerts**. Click **Send test** to check it.
 
-Activity lists recent checks and login attempts. Use **Download log** to save it when investigating a problem. This screenshot shows example entries.
+![Phone alerts: subscribe to your own topic in ntfy, save it in SlotRadar, and send a test notification.](docs/images/phone.png)
+
+Use a random topic and keep it private. Anyone who knows the topic can read its messages. Do not use the example topic in the picture.
+
+</details>
+
+<details>
+<summary><b>Settings, activity and troubleshooting</b></summary>
+
+- **Settings:** Setup contains the check interval, faster checks at release times, alarm sound, volume, duration and resume delay. The popup's language menu includes English, Italian, Japanese and Chinese; **Auto** follows your browser's language.
+- **Activity:** lists recent checks and sign-in attempts. Click **Download log** to save it when investigating a problem.
+- **Cannot load the extension:** extract the ZIP first, then select the folder containing `manifest.json`.
+- **Sign-in keeps failing:** check your saved login or sign in on the portal. After three rejected logins, SlotRadar waits ten minutes between attempts.
+- **No sound:** run **Test sound** and check your computer's volume and notification settings.
+- **No phone alert:** check that the topic in ntfy matches the one saved in Setup, then click **Send test**.
+
+</details>
+
+*Screenshots show SlotRadar with example data, not real appointment availability.*
+
+---
 
 ## How it works
 
